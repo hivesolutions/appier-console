@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Appier Framework
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Appier Framework.
 #
@@ -22,16 +22,7 @@
 __author__ = "João Magalhães <joamag@hive.pt>"
 """ The author(s) of the module """
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -43,51 +34,69 @@ import appier
 
 import appier_console
 
+
 class BaseTest(unittest.TestCase):
 
     def test_colored(self):
-        result = appier_console.colored("Hello World", force = True)
+        result = appier_console.colored("Hello World", force=True)
         self.assertEqual(result, "\x1b[0;31mHello World\x1b[0m")
 
         result = appier_console.colored(
-            "Hello World",
-            color = appier_console.COLOR_BLUE,
-            force = True
+            "Hello World", color=appier_console.COLOR_BLUE, force=True
         )
         self.assertEqual(result, "\x1b[0;34mHello World\x1b[0m")
 
         result = appier_console.colored(
-            "你好世界",
-            color = appier_console.COLOR_BLUE,
-            force = True
+            "你好世界", color=appier_console.COLOR_BLUE, force=True
         )
         self.assertEqual(result, "\x1b[0;34m你好世界\x1b[0m")
 
     def test_table(self):
-        result = appier_console.table({
-            "Microsoft" : "Bill Gates",
-            "Apple" : "Steve Jobs",
-            "Tesla" : "Elon Musk",
-            "Amazon" : "Jeff Bezos"
-        })
-        self.assertEqual(result, appier.legacy.u("--------------------------\n| Amazon    | Jeff Bezos |\n| Apple     | Steve Jobs |\n| Microsoft | Bill Gates |\n| Tesla     | Elon Musk  |\n--------------------------"))
+        result = appier_console.table(
+            {
+                "Microsoft": "Bill Gates",
+                "Apple": "Steve Jobs",
+                "Tesla": "Elon Musk",
+                "Amazon": "Jeff Bezos",
+            }
+        )
+        self.assertEqual(
+            result,
+            appier.legacy.u(
+                "--------------------------\n| Amazon    | Jeff Bezos |\n| Apple     | Steve Jobs |\n| Microsoft | Bill Gates |\n| Tesla     | Elon Musk  |\n--------------------------"
+            ),
+        )
 
-        result = appier_console.table([
-            ["Microsoft", "Bill Gates"],
-            ["Apple", "Steve Jobs"],
-            ["Tesla", "Elon Musk"],
-            ["Amazon", "Jeff Bezos"]
-        ])
-        self.assertEqual(result, appier.legacy.u("--------------------------\n| Amazon    | Jeff Bezos |\n| Apple     | Steve Jobs |\n| Microsoft | Bill Gates |\n| Tesla     | Elon Musk  |\n--------------------------"))
+        result = appier_console.table(
+            [
+                ["Microsoft", "Bill Gates"],
+                ["Apple", "Steve Jobs"],
+                ["Tesla", "Elon Musk"],
+                ["Amazon", "Jeff Bezos"],
+            ]
+        )
+        self.assertEqual(
+            result,
+            appier.legacy.u(
+                "--------------------------\n| Amazon    | Jeff Bezos |\n| Apple     | Steve Jobs |\n| Microsoft | Bill Gates |\n| Tesla     | Elon Musk  |\n--------------------------"
+            ),
+        )
 
-        result = appier_console.table([
-            ["Microsoft", "Bill Gates"],
-            ["Apple", "Steve Jobs"],
-            ["Tesla", "Elon Musk"],
-            ["Amazon", "Jeff Bezos"],
-            ["Hello", "你好世界"]
-        ])
-        self.assertEqual(result, appier.legacy.u("--------------------------\n| Amazon    | Jeff Bezos |\n| Apple     | Steve Jobs |\n| Hello     | 你好世界       |\n| Microsoft | Bill Gates |\n| Tesla     | Elon Musk  |\n--------------------------"))
+        result = appier_console.table(
+            [
+                ["Microsoft", "Bill Gates"],
+                ["Apple", "Steve Jobs"],
+                ["Tesla", "Elon Musk"],
+                ["Amazon", "Jeff Bezos"],
+                ["Hello", "你好世界"],
+            ]
+        )
+        self.assertEqual(
+            result,
+            appier.legacy.u(
+                "--------------------------\n| Amazon    | Jeff Bezos |\n| Apple     | Steve Jobs |\n| Hello     | 你好世界       |\n| Microsoft | Bill Gates |\n| Tesla     | Elon Musk  |\n--------------------------"
+            ),
+        )
 
         result = appier_console.table({})
         self.assertEqual(result, appier.legacy.u(""))

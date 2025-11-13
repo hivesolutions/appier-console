@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Appier Framework
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Appier Framework.
 #
@@ -22,16 +22,7 @@
 __author__ = "João Magalhães <joamag@hive.pt>"
 """ The author(s) of the module """
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -41,32 +32,23 @@ import os
 import setuptools
 
 setuptools.setup(
-    name = "appier-console",
-    version = "0.3.1",
-    author = "Hive Solutions Lda.",
-    author_email = "development@hive.pt",
-    description = "Appier Console",
-    license = "Apache License, Version 2.0",
-    keywords = "appier console terminal util",
-    url = "http://appier-console.hive.pt",
-    zip_safe = False,
-    packages = [
-        "appier_console",
-        "appier_console.test"
-    ],
-    test_suite = "appier_console.test",
-    package_dir = {
-        "" : os.path.normpath("src")
+    name="appier-console",
+    version="0.3.1",
+    author="Hive Solutions Lda.",
+    author_email="development@hive.pt",
+    description="Appier Console",
+    license="Apache License, Version 2.0",
+    keywords="appier console terminal util",
+    url="http://appier-console.hive.pt",
+    zip_safe=False,
+    packages=["appier_console", "appier_console.test"],
+    test_suite="appier_console.test",
+    package_dir={"": os.path.normpath("src")},
+    package_data={
+        "appier_console": ["res/*"],
     },
-    package_data = {
-        "appier_console" : [
-            "res/*"
-        ],
-    },
-    install_requires = [
-        "appier"
-    ],
-    classifiers = [
+    install_requires=["appier"],
+    classifiers=[
         "Development Status :: 3 - Alpha",
         "Topic :: Utilities",
         "License :: OSI Approved :: Apache Software License",
@@ -81,6 +63,6 @@ setuptools.setup(
         "Programming Language :: Python :: 3.4",
         "Programming Language :: Python :: 3.5",
         "Programming Language :: Python :: 3.6",
-        "Programming Language :: Python :: 3.7"
-    ]
+        "Programming Language :: Python :: 3.7",
+    ],
 )

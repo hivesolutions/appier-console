@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Appier Framework
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Appier Framework.
 #
@@ -22,16 +22,7 @@
 __author__ = "João Magalhães <joamag@hive.pt>"
 """ The author(s) of the module """
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -70,23 +61,24 @@ COLOR_LIGHT_GRAY = "\033[0;37m"
 CLEAR_LINE = "\033[K"
 
 COLORS = dict(
-    white = COLOR_WHITE,
-    black = COLOR_BLACK,
-    blue = COLOR_BLUE,
-    light_blue = COLOR_LIGHT_BLUE,
-    green = COLOR_GREEN,
-    light_green = COLOR_LIGHT_GREEN,
-    cyan = COLOR_CYAN,
-    light_cyan = COLOR_LIGHT_CYAN,
-    red = COLOR_RED,
-    light_red = COLOR_LIGHT_RED,
-    purple = COLOR_PURPLE,
-    light_purple = COLOR_LIGHT_PURPLE,
-    brown = COLOR_BROWN,
-    yellow = COLOR_YELLOW,
-    gray = COLOR_GRAY,
-    light_gray = COLOR_LIGHT_GRAY
+    white=COLOR_WHITE,
+    black=COLOR_BLACK,
+    blue=COLOR_BLUE,
+    light_blue=COLOR_LIGHT_BLUE,
+    green=COLOR_GREEN,
+    light_green=COLOR_LIGHT_GREEN,
+    cyan=COLOR_CYAN,
+    light_cyan=COLOR_LIGHT_CYAN,
+    red=COLOR_RED,
+    light_red=COLOR_LIGHT_RED,
+    purple=COLOR_PURPLE,
+    light_purple=COLOR_LIGHT_PURPLE,
+    brown=COLOR_BROWN,
+    yellow=COLOR_YELLOW,
+    gray=COLOR_GRAY,
+    light_gray=COLOR_LIGHT_GRAY,
 )
+
 
 class LoaderThread(threading.Thread):
     """
@@ -101,17 +93,18 @@ class LoaderThread(threading.Thread):
 
     def __init__(
         self,
-        spinner = "point",
-        interval = None,
-        color = None,
-        template = "{{spinner}}",
-        stream = sys.stdout,
-        single = False,
-        flush_s = True,
-        max_print = None,
-        end_newline = None,
-        eol = None,
-        *args, **kwargs
+        spinner="point",
+        interval=None,
+        color=None,
+        template="{{spinner}}",
+        stream=sys.stdout,
+        single=False,
+        flush_s=True,
+        max_print=None,
+        end_newline=None,
+        eol=None,
+        *args,
+        **kwargs
     ):
         threading.Thread.__init__(self, *args, **kwargs)
         self.spinner = spinner
@@ -130,14 +123,12 @@ class LoaderThread(threading.Thread):
     def spinners(cls):
         # in case the spinners dictionary is already loaded returns
         # it immediately to the caller method (no reload)
-        if cls._spinners: return cls._spinners
+        if cls._spinners:
+            return cls._spinners
 
         # builds the path to the JSON based spinners file and the
         # loads into memory to be used in the decoding
-        spinners_path = os.path.join(
-            os.path.dirname(__file__),
-            "res", "spinners.json"
-        )
+        spinners_path = os.path.join(os.path.dirname(__file__), "res", "spinners.json")
         with open(spinners_path, "rb") as file:
             data = file.read()
 
@@ -160,7 +151,8 @@ class LoaderThread(threading.Thread):
         # verifies a series of pre-conditions that must be met for
         # the context execution to work properly, if any of them is
         # not met the control flow is returned immediately
-        if not self.stream: return
+        if not self.stream:
+            return
 
         # sets the running flag for the current instance meaning
         # that the current thread is running
@@ -168,8 +160,10 @@ class LoaderThread(threading.Thread):
 
         # tries to retrieve the color escape sequence from the value
         # of the provided color (provides easy to use interface)
-        if self.is_color: color = COLORS.get(self.color, self.color)
-        else: color = None
+        if self.is_color:
+            color = COLORS.get(self.color, self.color)
+        else:
+            color = None
 
         # retrieves the current spinner map and then uses it to
         # calculate the interval (in seconds) for the spinner sequence
@@ -178,8 +172,10 @@ class LoaderThread(threading.Thread):
         interval_s = (spinner["interval"]) / 1000.0
         frames = spinner["frames"]
 
-        if self.has_spinner: interval = min(self.interval_g, interval_s)
-        else: interval = self.interval_g
+        if self.has_spinner:
+            interval = min(self.interval_g, interval_s)
+        else:
+            interval = self.interval_g
 
         # retrieves the instance level max print value to be used locally
         # in the control of the print loop
@@ -189,7 +185,8 @@ class LoaderThread(threading.Thread):
         # is not a tty one (simple text loading) the no multiple loops
         # should occur, effectively enforcing a single line print, then
         # the value of the max print is set to one
-        if self.single and not self.is_tty: max_print = max_print or 1
+        if self.single and not self.is_tty:
+            max_print = max_print or 1
 
         initial = time.time()
         next = initial
@@ -204,7 +201,8 @@ class LoaderThread(threading.Thread):
             # the current loop (nothing remaining to be done), notice
             # that at least one loop cycle is guaranteed to be loaded
             # this avoids the "no output" on small and fast operations
-            if not is_first and not self.running: break
+            if not is_first and not self.running:
+                break
 
             # in case the maximum number of prints has been reached
             # then the waiting (for condition) must be performed
@@ -224,7 +222,9 @@ class LoaderThread(threading.Thread):
             # a prefix for a proper line clearing operation, notice that
             # in case no color support exists the current line is populated
             # with space characters (considered neutral)
-            clear_line = "\r" + CLEAR_LINE if self.is_ansi else "\r" + " " * previous_size
+            clear_line = (
+                "\r" + CLEAR_LINE if self.is_ansi else "\r" + " " * previous_size
+            )
 
             # retrieves the current time and uses it to calculate
             # the current frame index of the spinner
@@ -245,7 +245,8 @@ class LoaderThread(threading.Thread):
             # and in case there's a color selected updates such replacer
             # embedding it into a proper color mask
             replacer = frames[value]
-            if color: replacer = color + replacer + COLOR_RESET
+            if color:
+                replacer = color + replacer + COLOR_RESET
 
             # converts the template into a string so that it can be used
             # safely in the replacement operations
@@ -271,7 +272,8 @@ class LoaderThread(threading.Thread):
             # the data contents are properly set in the stream)
             if label:
                 self.stream.write(bol + label + eol)
-                if self.flush_s: self.stream.flush()
+                if self.flush_s:
+                    self.stream.flush()
                 print_count += 1
 
             # waits for the condition for the associated amount of
@@ -290,9 +292,12 @@ class LoaderThread(threading.Thread):
         # verifies if the current context should end with a new line
         # or if instead the same line is going to be re-used and write
         # the appropriate string sequence to the output stream
-        if self.end_newline: self.stream.write(self.eol)
-        else: self.stream.write(clear_line + "\r")
-        if self.flush_s: self.stream.flush()
+        if self.end_newline:
+            self.stream.write(self.eol)
+        else:
+            self.stream.write(clear_line + "\r")
+        if self.flush_s:
+            self.stream.flush()
 
     def stop(self):
         self._condition.acquire()
@@ -310,14 +315,18 @@ class LoaderThread(threading.Thread):
 
     @property
     def interval_g(self):
-        if self.interval: return self.interval
-        if self.is_tty: return 0.1
+        if self.interval:
+            return self.interval
+        if self.is_tty:
+            return 0.1
         return 0.25
 
     @property
     def has_spinner(self):
-        if not self.is_tty: return False
-        if os.name in ("nt",) and not appier.legacy.PYTHON_3: return False
+        if not self.is_tty:
+            return False
+        if os.name in ("nt",) and not appier.legacy.PYTHON_3:
+            return False
         return True
 
     @property
@@ -332,6 +341,7 @@ class LoaderThread(threading.Thread):
     def is_color(self):
         return util.is_color()
 
+
 @contextlib.contextmanager
 def ctx_loader(*args, **kwargs):
     thread = LoaderThread(*args, **kwargs)
@@ -342,20 +352,26 @@ def ctx_loader(*args, **kwargs):
         thread.stop()
         thread.join()
 
-def colored(value, color = COLOR_RED, force = False):
-    if not force and not util.is_color(): return value
+
+def colored(value, color=COLOR_RED, force=False):
+    if not force and not util.is_color():
+        return value
     color = COLORS.get(color, color)
     return color + value + COLOR_RESET
 
-def table(pairs, header = True, footer = True, sort = True):
+
+def table(pairs, header=True, footer=True, sort=True):
     # in case no valid pairs (or dictionary) is provided, then
     # an empty string is immediately returned
-    if not pairs: return appier.legacy.u("")
+    if not pairs:
+        return appier.legacy.u("")
 
     buffer = []
 
-    if isinstance(pairs, dict): pairs = appier.legacy.items(pairs)
-    if sort: pairs.sort()
+    if isinstance(pairs, dict):
+        pairs = appier.legacy.items(pairs)
+    if sort:
+        pairs.sort()
 
     _pairs = []
 
@@ -364,10 +380,12 @@ def table(pairs, header = True, footer = True, sort = True):
     # written to a buffer (all string based)
     for pair in pairs:
         key, value = pair
-        if not appier.legacy.is_string(key): key = str(key)
-        if not appier.legacy.is_string(value): value = str(value)
-        key = appier.legacy.u(key, force = True)
-        value = appier.legacy.u(value, force = True)
+        if not appier.legacy.is_string(key):
+            key = str(key)
+        if not appier.legacy.is_string(value):
+            value = str(value)
+        key = appier.legacy.u(key, force=True)
+        value = appier.legacy.u(value, force=True)
         _pairs.append((key, value))
 
     pairs = _pairs
@@ -375,20 +393,23 @@ def table(pairs, header = True, footer = True, sort = True):
     max_key = max(len(key) for key, _value in pairs)
     max_value = max(len(value) for _key, value in pairs)
 
-    if header: buffer.append(appier.legacy.u("-") * (max_key + max_value + 7))
+    if header:
+        buffer.append(appier.legacy.u("-") * (max_key + max_value + 7))
 
     for key, value in pairs:
         key_s = key.ljust(max_key)
         value_s = value.ljust(max_value)
         buffer.append(appier.legacy.u("| %s | %s |") % (key_s, value_s))
 
-    if footer: buffer.append(appier.legacy.u("-") * (max_key + max_value + 7))
+    if footer:
+        buffer.append(appier.legacy.u("-") * (max_key + max_value + 7))
 
     return appier.legacy.u("\n").join(buffer)
 
+
 if __name__ == "__main__":
-    spinners = appier.conf("SPINNERS", None, cast = list)
-    timeout = appier.conf("TIMEOUT", 3.0, cast = float)
+    spinners = appier.conf("SPINNERS", None, cast=list)
+    timeout = appier.conf("TIMEOUT", 3.0, cast=float)
     color = appier.conf("COLOR", "cyan")
     if not spinners:
         spinners = LoaderThread.spinners()
@@ -396,9 +417,7 @@ if __name__ == "__main__":
         spinners = sorted(spinners)
     for spinner in spinners:
         with ctx_loader(
-            spinner = spinner,
-            color = color,
-            template = "Spinner '%s' {{spinner}}" % spinner
+            spinner=spinner, color=color, template="Spinner '%s' {{spinner}}" % spinner
         ) as loader:
             time.sleep(timeout)
 else:

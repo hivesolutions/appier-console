@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Appier Framework
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Appier Framework.
 #
@@ -22,16 +22,7 @@
 __author__ = "João Magalhães <joamag@hive.pt>"
 """ The author(s) of the module """
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -47,12 +38,7 @@ path = sys.argv[1]
 url = sys.argv[2] if len(sys.argv) > 2 else UPLOAD_URL
 
 contents, _response = appier.post(
-    url,
-    data = appier.file_g(path),
-    handle = True,
-    silent = True,
-    redirect = True,
-    retry = 0
+    url, data=appier.file_g(path), handle=True, silent=True, redirect=True, retry=0
 )
 
 print(contents)

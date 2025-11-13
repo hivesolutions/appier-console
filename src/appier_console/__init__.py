@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Appier Framework
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Appier Framework.
 #
@@ -19,16 +19,7 @@
 # You should have received a copy of the Apache License along with
 # Hive Appier Framework. If not, see <http://www.apache.org/licenses/>.
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -38,9 +29,30 @@ from . import base
 from . import http
 from . import util
 
-from .base import COLOR_RESET, COLOR_WHITE, COLOR_BLACK, COLOR_BLUE, COLOR_LIGHT_BLUE, COLOR_GREEN,\
-    COLOR_LIGHT_GREEN, COLOR_CYAN, COLOR_LIGHT_CYAN, COLOR_RED, COLOR_LIGHT_RED, COLOR_PURPLE,\
-    COLOR_LIGHT_PURPLE, COLOR_BROWN, COLOR_YELLOW, COLOR_GRAY, COLOR_LIGHT_GRAY, CLEAR_LINE, COLORS,\
-    LoaderThread, ctx_loader, colored, table
+from .base import (
+    COLOR_RESET,
+    COLOR_WHITE,
+    COLOR_BLACK,
+    COLOR_BLUE,
+    COLOR_LIGHT_BLUE,
+    COLOR_GREEN,
+    COLOR_LIGHT_GREEN,
+    COLOR_CYAN,
+    COLOR_LIGHT_CYAN,
+    COLOR_RED,
+    COLOR_LIGHT_RED,
+    COLOR_PURPLE,
+    COLOR_LIGHT_PURPLE,
+    COLOR_BROWN,
+    COLOR_YELLOW,
+    COLOR_GRAY,
+    COLOR_LIGHT_GRAY,
+    CLEAR_LINE,
+    COLORS,
+    LoaderThread,
+    ctx_loader,
+    colored,
+    table,
+)
 from .http import ctx_http_callbacks
 from .util import is_tty, is_ansi, is_color

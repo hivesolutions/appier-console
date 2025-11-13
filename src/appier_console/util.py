@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Appier Framework
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Appier Framework.
 #
@@ -22,16 +22,7 @@
 __author__ = "João Magalhães <joamag@hive.pt>"
 """ The author(s) of the module """
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -40,7 +31,8 @@ __license__ = "Apache License, Version 2.0"
 import os
 import sys
 
-def is_tty(stream = sys.stdout):
+
+def is_tty(stream=sys.stdout):
     """
     Verifies if the provided stream is capable of a TTY like
     interaction (input and output).
@@ -56,6 +48,7 @@ def is_tty(stream = sys.stdout):
 
     return hasattr(stream, "isatty") and stream.isatty()
 
+
 def is_ansi():
     """
     Determines if the current output console is ANSI escape
@@ -69,10 +62,13 @@ def is_ansi():
     :see: https://en.wikipedia.org/wiki/ANSI_escape_code
     """
 
-    ansi_platform = not sys.platform == "Pocket PC" and\
-        (not sys.platform == "win32" or "ANSICON" in os.environ)
-    if not ansi_platform or not is_tty(): return False
+    ansi_platform = not sys.platform == "Pocket PC" and (
+        not sys.platform == "win32" or "ANSICON" in os.environ
+    )
+    if not ansi_platform or not is_tty():
+        return False
     return True
+
 
 def is_color():
     return is_ansi()

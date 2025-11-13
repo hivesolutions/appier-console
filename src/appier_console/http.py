@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Appier Framework
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Appier Framework.
 #
@@ -22,16 +22,7 @@
 __author__ = "João Magalhães <joamag@hive.pt>"
 """ The author(s) of the module """
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -42,25 +33,13 @@ import contextlib
 
 from . import base
 
+
 @contextlib.contextmanager
-def ctx_http_callbacks(
-    name,
-    color = None,
-    end_newline = None
-):
+def ctx_http_callbacks(name, color=None, end_newline=None):
 
-    with base.ctx_loader(
-        color = color,
-        end_newline = end_newline
-    ) as loader:
+    with base.ctx_loader(color=color, end_newline=end_newline) as loader:
 
-        status = dict(
-            length = -1,
-            received = 0,
-            flushed = 0,
-            percent = 0.0,
-            start = None
-        )
+        status = dict(length=-1, received=0, flushed=0, percent=0.0, start=None)
 
         def callback_init(connection):
             loader.set_template("{{spinner}} [%s] Establishing connection " % name)
@@ -72,7 +51,8 @@ def ctx_http_callbacks(
 
         def callback_headers(headers):
             _length = headers.get("content-length", None)
-            if _length == None: _length = "-1"
+            if _length == None:
+                _length = "-1"
             status["length"] = int(_length)
             status["received"] = 0
             status["flushed"] = 0
@@ -82,7 +62,9 @@ def ctx_http_callbacks(
         def callback_data(data):
             status["received"] += len(data)
             if not status["length"] == -1:
-                status["percent"] = float(status["received"]) / float(status["length"]) * 100.0
+                status["percent"] = (
+                    float(status["received"]) / float(status["length"]) * 100.0
+                )
             status["flushed"] = status["received"]
             output()
 
@@ -92,15 +74,19 @@ def ctx_http_callbacks(
 
         def output():
             delta = time.time() - status["start"]
-            if delta == 0.0: delta = 1.0
+            if delta == 0.0:
+                delta = 1.0
             speed = float(status["received"]) / float(delta) / (1024 * 1024)
-            loader.set_template("{{spinner}} [%s] %.02f%% %.02fMB/s" % (name, status["percent"], speed))
-            if loader.is_tty: loader.flush()
+            loader.set_template(
+                "{{spinner}} [%s] %.02f%% %.02fMB/s" % (name, status["percent"], speed)
+            )
+            if loader.is_tty:
+                loader.flush()
 
         yield dict(
-            callback_init = callback_init,
-            callback_open = callback_open,
-            callback_headers = callback_headers,
-            callback_data = callback_data,
-            callback_result = callback_result
+            callback_init=callback_init,
+            callback_open=callback_open,
+            callback_headers=callback_headers,
+            callback_data=callback_data,
+            callback_result=callback_result,
         )

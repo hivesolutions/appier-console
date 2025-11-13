@@ -2,6 +2,8 @@
 
 .DS_Store
 
+/.venv
+
 /dist
 /build
 /src/appier_console.egg-info
