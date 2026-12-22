@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Rename repository to `appier-console`
 * Python release candidate removed from the continuous integration pipeline
+* Latest version of the checkout action in the CI workflows
 
 ### Fixed
 
